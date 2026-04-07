@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // ✅ Login success
             session_regenerate_id(true);
             $_SESSION['doctor_id'] = $user['id'];
-            header("Location: Doctor.php");
+            header("Location:doctor_dashboard.php ");
             exit();
         } else {
             //  Wrong password → back to login with error

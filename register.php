@@ -431,7 +431,7 @@
     <script>
         // Cancel button redirects to login
         document.getElementById('cancelRegister')?.addEventListener('click', function() {
-            window.location.href = 'Doctor.php';
+            window.location.href = 'doctor_dashboard.php';
         });
 
         

@@ -1,0 +1,17 @@
+{
+    "name": "assma/doctors",
+    "autoload": {
+        "psr-4": {
+            "Assma\\Doctors\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "asmaassma",
+            "email": "assmabam@gmail.com"
+        }
+    ],
+    "require": {
+        "phpmailer/phpmailer": "^7.0"
+    }
+}

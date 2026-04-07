@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Patient Medical History | Digital Intake Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f5;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      padding: 2rem 1.5rem;
+      color: #1a2c3e;
+    }
+
+    /* container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1E4A6F, #2B7A62);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .header p {
+      color: #4a627a;
+      margin-top: 0.5rem;
+      font-weight: 400;
+      border-bottom: 1px solid #cbdde6;
+      display: inline-block;
+      padding-bottom: 0.25rem;
+    }
+
+    /* main card grid: form + summary side by side */
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+    }
+    .form-card {
+      flex: 2;
+      min-width: 280px;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    .summary-card {
+      flex: 1.2;
+      min-width: 280px;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      align-self: start;
+      position: sticky;
+      top: 1.5rem;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
+
+    /* form interior */
+    form {
+      padding: 1.6rem 2rem 2rem 2rem;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1.5rem 0 1rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #d9e6f2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #145c7a;
+    }
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .form-group {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-group.full-width {
+      flex: 1 1 100%;
+    }
+    label {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #1f4e6e;
+      letter-spacing: 0.3px;
+    }
+    input, select, textarea {
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #cfdfe9;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      transition: 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #2b7a62;
+      box-shadow: 0 0 0 3px rgba(43, 122, 98, 0.2);
+    }
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      background: #f9fdfe;
+      padding: 0.5rem 0.8rem;
+      border-radius: 20px;
+      border: 1px solid #e2edf3;
+    }
+    .checkbox-group label, .radio-group label {
+      font-weight: normal;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+    .inline-text {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .inline-text input {
+      flex: 1;
+    }
+    hr {
+      margin: 1rem 0;
+      border: none;
+      border-top: 1px solid #e2edf3;
+    }
+    .button-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0 1rem;
+      justify-content: space-between;
+    }
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #eef2f7;
+      color: #1f4e6e;
+    }
+    .btn-primary {
+      background: #1d7e64;
+      color: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .btn-primary:hover {
+      background: #146b54;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #eef2f7;
+      border: 1px solid #cbdde6;
+    }
+    .btn-secondary:hover {
+      background: #e3eaf0;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #2b7a62;
+      color: #2b7a62;
+    }
+    .btn-outline:hover {
+      background: #e6f4ef;
+    }
+    /* summary styles */
+    .summary-header {
+      background: linear-gradient(105deg, #eefaf7, #ffffff);
+      padding: 1.5rem 1.5rem 1rem;
+      border-bottom: 1px solid #cde3dc;
+    }
+    .summary-header h3 {
+      font-weight: 700;
+      color: #1c5a4a;
+    }
+    .summary-content {
+      padding: 1rem 1.5rem 1.8rem;
+    }
+    .history-item {
+      margin-bottom: 1.2rem;
+      border-left: 3px solid #9bc4b5;
+      padding-left: 0.9rem;
+    }
+    .history-item strong {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #2b7a62;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .history-item p {
+      font-size: 0.9rem;
+      color: #1f3b4c;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .empty-summary {
+      color: #859fae;
+      font-style: italic;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e2f3c;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+    }
+    @media (max-width: 780px) {
+      body { padding: 1rem; }
+      form { padding: 1.2rem; }
+      .summary-card { position: relative; top: 0; }
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #7a95ab;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📋 Medical History & Intake</h1>
+    <p>Secure · Patient-centered · Digital record (demo storage)</p>
+  </div>
+
+  <div class="dashboard">
+    <!-- LEFT: Form -->
+    <div class="form-card">
+      <form id="medicalForm" novalidate>
+        <!-- Patient Demographics -->
+        <div class="section-title">👤 Patient Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full name *</label>
+            <input type="text" id="fullName" placeholder="e.g., James Rodriguez" required>
+          </div>
+          <div class="form-group">
+            <label>Date of birth *</label>
+            <input type="date" id="dob" required>
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="gender">
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Medical Conditions (Chronic) -->
+        <div class="section-title">🩺 Chronic Conditions</div>
+        <div class="form-group full-width">
+          <div class="checkbox-group" id="conditionsGroup">
+            <label><input type="checkbox" value="Hypertension"> Hypertension</label>
+            <label><input type="checkbox" value="Diabetes (Type 2)"> Diabetes (Type 2)</label>
+            <label><input type="checkbox" value="Asthma"> Asthma</label>
+            <label><input type="checkbox" value="CAD / Heart Disease"> CAD / Heart Disease</label>
+            <label><input type="checkbox" value="Arthritis"> Arthritis</label>
+            <label><input type="checkbox" value="Depression/Anxiety"> Depression/Anxiety</label>
+          </div>
+          <div class="inline-text" style="margin-top: 8px;">
+            <label style="font-weight:normal;">Other condition:</label>
+            <input type="text" id="otherCondition" placeholder="e.g., Thyroid disorder, CKD" style="flex:1">
+          </div>
+        </div>
+
+        <!-- Surgical History -->
+        <div class="section-title">⚕️ Surgical History</div>
+        <div class="form-group full-width">
+          <textarea id="surgeries" rows="2" placeholder="List past surgeries & dates (e.g., Appendectomy 2010, Knee arthroscopy 2018)"></textarea>
+        </div>
+
+        <!-- Current Medications -->
+        <div class="section-title">💊 Current Medications</div>
+        <div class="form-group full-width">
+          <textarea id="medications" rows="2" placeholder="Medication name + dosage (e.g., Lisinopril 10mg daily, Metformin 500mg BID)"></textarea>
+        </div>
+
+        <!-- Allergies -->
+        <div class="section-title">⚠️ Allergies & Reactions</div>
+        <div class="form-group full-width">
+          <div class="checkbox-group">
+            <label><input type="checkbox" value="Penicillin"> Penicillin</label>
+            <label><input type="checkbox" value="Sulfa Drugs"> Sulfa Drugs</label>
+            <label><input type="checkbox" value="Latex"> Latex</label>
+            <label><input type="checkbox" value="NSAIDs"> NSAIDs</label>
+            <label><input type="checkbox" value="Food Allergy"> Food Allergy</label>
+          </div>
+          <div class="inline-text" style="margin-top: 8px;">
+            <label style="font-weight:normal;">Other allergies / details:</label>
+            <input type="text" id="otherAllergy" placeholder="e.g., Shellfish, contrast dye">
+          </div>
+        </div>
+
+        <!-- Family History -->
+        <div class="section-title">🧬 Family History</div>
+        <div class="form-group full-width">
+          <div class="checkbox-group">
+            <label><input type="checkbox" value="Heart Disease"> Heart Disease</label>
+            <label><input type="checkbox" value="Diabetes"> Diabetes</label>
+            <label><input type="checkbox" value="Hypertension"> Hypertension</label>
+            <label><input type="checkbox" value="Stroke"> Stroke</label>
+            <label><input type="checkbox" value="Cancer"> Cancer</label>
+          </div>
+          <textarea id="familyHistoryExtra" rows="2" placeholder="Additional family history details (parents/siblings conditions)"></textarea>
+        </div>
+
+        <!-- Social History (Lifestyle) -->
+        <div class="section-title">🌿 Social History</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Smoking</label>
+            <select id="smoking">
+              <option value="">Select</option>
+              <option>Never smoker</option>
+              <option>Former smoker</option>
+              <option>Current smoker</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Alcohol use</label>
+            <select id="alcohol">
+              <option value="">Select</option>
+              <option>None</option>
+              <option>Moderate (1-2/week)</option>
+              <option>Regular (3+ / week)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Exercise frequency</label>
+            <select id="exercise">
+              <option value="">Select</option>
+              <option>Sedentary</option>
+              <option>Light (1-2 days/week)</option>
+              <option>Moderate (3-4 days/week)</option>
+              <option>Active (5+ days/week)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="section-title">📝 Additional Notes</div>
+        <div class="form-group full-width">
+          <textarea id="additionalNotes" rows="2" placeholder="Immunization history, recent hospitalizations, or any other relevant info..."></textarea>
+        </div>
+
+        <div class="button-bar">
+          <div>
+            <button type="button" class="btn btn-outline" id="loadExampleBtn">📋 Load Example Data</button>
+            <button type="button" class="btn btn-secondary" id="clearFormBtn">🗑️ Clear Form</button>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">💾 Save Medical History</button>
+          </div>
+        </div>
+        <p style="font-size:0.7rem; color:#7f9aae; margin-top: 5px;">*Required fields: Full name & Date of birth. Data saved locally in your browser.</p>
+      </form>
+    </div>
+
+    <!-- RIGHT: Summary snapshot -->
+    <div class="summary-card">
+      <div class="summary-header">
+        <h3>📄 Current Medical Record</h3>
+        <p style="font-size:0.75rem; margin-top: 4px;">Last saved snapshot</p>
+      </div>
+      <div class="summary-content" id="summaryContainer">
+        <div class="empty-summary">No history saved yet. Fill the form and click "Save".</div>
+      </div>
+      <div style="padding: 0 1.5rem 1.5rem 1.5rem;">
+        <button id="clearStorageBtn" class="btn btn-secondary" style="width:100%; background:#f4f7fa;">🧹 Delete saved data</button>
+      </div>
+    </div>
+  </div>
+  <footer>🔒 Demo interface — all data stored locally (localStorage). For educational & simulation use only.</footer>
+</div>
+
+<script>
+  // ---------- DOM elements ----------
+  const form = document.getElementById('medicalForm');
+  const summaryDiv = document.getElementById('summaryContainer');
+  const loadExampleBtn = document.getElementById('loadExampleBtn');
+  const clearFormBtn = document.getElementById('clearFormBtn');
+  const clearStorageBtn = document.getElementById('clearStorageBtn');
+
+  // Input fields mapping
+  const fullNameInput = document.getElementById('fullName');
+  const dobInput = document.getElementById('dob');
+  const genderSelect = document.getElementById('gender');
+  const conditionCheckboxes = document.querySelectorAll('#conditionsGroup input[type="checkbox"]');
+  const otherConditionInput = document.getElementById('otherCondition');
+  const surgeriesInput = document.getElementById('surgeries');
+  const medicationsInput = document.getElementById('medications');
+  const allergyCheckboxes = document.querySelectorAll('#medicalForm .checkbox-group:first-of-type input[type="checkbox"]'); // careful: actually allergies group is separate
+  // better to select allergies group precisely
+  const allergyGroup = document.querySelectorAll('.form-group.full-width .checkbox-group input[type="checkbox"]');
+  // Actually there are multiple checkbox groups, I need to differentiate by context: 
+  // We'll select allergy-specific by using parent proximity: easier to assign ids? but we'll do dynamic with filtering.
+  // Define separate collections:
+  const allergyItems = document.querySelectorAll('#medicalForm .form-group.full-width .checkbox-group input[type="checkbox"]'); // first such group is allergies, but there is family group later. Let's be specific using a better selector
+  // Improved: the allergies group is the one after "Allergies & Reactions" section. We can select the div containing that text? Instead use consistent grouping: I'll add specific class or IDs for clarity.
+  // Better: assign distinct IDs to sections or use dataset. Quick fix: I will get by parent element order
+  // Since we have many, I will set a specific container for allergies checkboxes manually
+  const allergyContainer = document.querySelectorAll('#medicalForm .form-group.full-width .checkbox-group');
+  // The first .checkbox-group inside allergies section (since there are two such groups: allergies and family) -> but the page structure: after Allergies section, first .checkbox-group corresponds to allergies, the second one is family. We'll get indices.
+  let allergyCheckList = [];
+  let familyCheckList = [];
+  if (allergyContainer.length >= 2) {
+    allergyCheckList = allergyContainer[0].querySelectorAll('input[type="checkbox"]');
+    familyCheckList = allergyContainer[1].querySelectorAll('input[type="checkbox"]');
+  } else {
+    // fallback
+    allergyCheckList = document.querySelectorAll('#medicalForm .form-group.full-width .checkbox-group:first-child input');
+    familyCheckList = document.querySelectorAll('#medicalForm .form-group.full-width .checkbox-group:last-child input');
+  }
+  const otherAllergyInput = document.getElementById('otherAllergy');
+  const familyHistoryExtra = document.getElementById('familyHistoryExtra');
+  const smokingSelect = document.getElementById('smoking');
+  const alcoholSelect = document.getElementById('alcohol');
+  const exerciseSelect = document.getElementById('exercise');
+  const additionalNotes = document.getElementById('additionalNotes');
+
+  // Helper: show toast message
+  function showToast(msg, duration = 2800) {
+    let existingToast = document.querySelector('.toast-msg');
+    if(existingToast) existingToast.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast-msg';
+    toast.innerText = msg;
+    document.body.appendChild(toast);
+    setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, duration);
+  }
+
+  // get current form data as object
+  function getFormDataObject() {
+    // chronic conditions array from checkboxes
+    let conditions = [];
+    conditionCheckboxes.forEach(cb => {
+      if(cb.checked) conditions.push(cb.value);
+    });
+    const otherCond = otherConditionInput.value.trim();
+    if(otherCond !== "") conditions.push(`Other: ${otherCond}`);
+
+    // Allergies array
+    let allergies = [];
+    allergyCheckList.forEach(cb => {
+      if(cb.checked) allergies.push(cb.value);
+    });
+    const otherAllergyVal = otherAllergyInput.value.trim();
+    if(otherAllergyVal !== "") allergies.push(`Other: ${otherAllergyVal}`);
+
+    // Family history conditions
+    let familyConditions = [];
+    familyCheckList.forEach(cb => {
+      if(cb.checked) familyConditions.push(cb.value);
+    });
+    const familyExtraText = familyHistoryExtra.value.trim();
+    let familyHistoryStr = familyConditions.join(', ');
+    if(familyExtraText) familyHistoryStr += (familyHistoryStr ? '; ' : '') + familyExtraText;
+
+    return {
+      fullName: fullNameInput.value.trim(),
+      dob: dobInput.value,
+      gender: genderSelect.value,
+      conditions: conditions,
+      surgeries: surgeriesInput.value.trim(),
+      medications: medicationsInput.value.trim(),
+      allergies: allergies,
+      familyHistory: familyHistoryStr || "None documented",
+      smoking: smokingSelect.value,
+      alcohol: alcoholSelect.value,
+      exercise: exerciseSelect.value,
+      additionalNotes: additionalNotes.value.trim(),
+      lastUpdated: new Date().toLocaleString()
+    };
+  }
+
+  // populate form from data object
+  function populateForm(data) {
+    fullNameInput.value = data.fullName || '';
+    dobInput.value = data.dob || '';
+    genderSelect.value = data.gender || '';
+    // conditions checkboxes
+    conditionCheckboxes.forEach(cb => {
+      cb.checked = data.conditions?.some(c => c === cb.value) || false;
+    });
+    let otherCondValue = "";
+    if(data.conditions) {
+      const otherEntry = data.conditions.find(c => c.startsWith("Other:"));
+      if(otherEntry) otherCondValue = otherEntry.replace("Other:", "").trim();
+    }
+    otherConditionInput.value = otherCondValue;
+
+    surgeriesInput.value = data.surgeries || '';
+    medicationsInput.value = data.medications || '';
+    // allergies checkboxes
+    allergyCheckList.forEach(cb => {
+      cb.checked = data.allergies?.some(a => a === cb.value) || false;
+    });
+    let otherAllergyVal = "";
+    if(data.allergies) {
+      const allergyOther = data.allergies.find(a => a.startsWith("Other:"));
+      if(allergyOther) otherAllergyVal = allergyOther.replace("Other:", "").trim();
+    }
+    otherAllergyInput.value = otherAllergyVal;
+
+    // family history parsing: we have separate checkboxes and extra text
+    if(data.familyHistory && typeof data.familyHistory === 'string') {
+      // simplistic split: check for known conditions
+      const familyTextLower = data.familyHistory.toLowerCase();
+      familyCheckList.forEach(cb => {
+        const val = cb.value;
+        cb.checked = data.familyHistory.includes(val);
+      });
+      // extra part: remove the joined conditions part (naive but okay)
+      let extra = data.familyHistory;
+      familyCheckList.forEach(cb => {
+        extra = extra.replace(cb.value, '').replace(/[,;]/g, '').trim();
+      });
+      familyHistoryExtra.value = extra;
+    } else {
+      familyHistoryExtra.value = '';
+      familyCheckList.forEach(cb => cb.checked = false);
+    }
+
+    smokingSelect.value = data.smoking || '';
+    alcoholSelect.value = data.alcohol || '';
+    exerciseSelect.value = data.exercise || '';
+    additionalNotes.value = data.additionalNotes || '';
+  }
+
+  // render summary card
+  function updateSummary(data) {
+    if(!data || (!data.fullName && !data.dob && (!data.conditions || data.conditions.length===0) && !data.surgeries)) {
+      summaryDiv.innerHTML = `<div class="empty-summary">✨ No medical history saved.<br>Fill and save the form.</div>`;
+      return;
+    }
+    const conditionsList = data.conditions?.length ? data.conditions.join(', ') : '—';
+    const allergiesList = data.allergies?.length ? data.allergies.join(', ') : '—';
+    const meds = data.medications || '—';
+    const surgeries = data.surgeries || '—';
+    const family = data.familyHistory || '—';
+    const social = `${data.smoking || '—'} · ${data.alcohol || '—'} · Exercise: ${data.exercise || '—'}`;
+    const notes = data.additionalNotes || '—';
+    const last = data.lastUpdated || new Date().toLocaleString();
+
+    summaryDiv.innerHTML = `
+      <div class="history-item"><strong>PATIENT</strong><p>${escapeHtml(data.fullName || 'Not provided')}  |  ${data.dob || '?'}  |  ${data.gender || '—'}</p></div>
+      <div class="history-item"><strong>CHRONIC CONDITIONS</strong><p>${escapeHtml(conditionsList)}</p></div>
+      <div class="history-item"><strong>SURGERIES</strong><p>${escapeHtml(surgeries)}</p></div>
+      <div class="history-item"><strong>CURRENT MEDICATIONS</strong><p>${escapeHtml(meds)}</p></div>
+      <div class="history-item"><strong>ALLERGIES</strong><p>${escapeHtml(allergiesList)}</p></div>
+      <div class="history-item"><strong>FAMILY HISTORY</strong><p>${escapeHtml(family)}</p></div>
+      <div class="history-item"><strong>LIFESTYLE</strong><p>${escapeHtml(social)}</p></div>
+      <div class="history-item"><strong>ADDITIONAL NOTES</strong><p>${escapeHtml(notes)}</p></div>
+      <div class="history-item"><strong>LAST SAVED</strong><p>${escapeHtml(last)}</p></div>
+    `;
+  }
+
+  function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // save to localStorage and refresh summary
+  function saveToLocalStorageAndRender() {
+    if(!fullNameInput.value.trim()) {
+      showToast('❌ Please enter patient full name', 2000);
+      fullNameInput.focus();
+      return false;
+    }
+    if(!dobInput.value) {
+      showToast('📅 Date of birth is required', 2000);
+      dobInput.focus();
+      return false;
+    }
+    const data = getFormDataObject();
+    localStorage.setItem('patientMedicalHistory', JSON.stringify(data));
+    updateSummary(data);
+    showToast('✅ Medical history saved successfully!', 2000);
+    return true;
+  }
+
+  // load from localStorage into form and summary
+  function loadFromLocalStorage() {
+    const stored = localStorage.getItem('patientMedicalHistory');
+    if(stored) {
+      try {
+        const data = JSON.parse(stored);
+        populateForm(data);
+        updateSummary(data);
+        showToast('📂 Loaded previous medical record', 1800);
+      } catch(e) { console.warn(e); }
+    } else {
+      showToast('No saved data found. Use example or fill form.', 1800);
+      summaryDiv.innerHTML = `<div class="empty-summary">No history saved yet. Fill the form and click "Save".</div>`;
+    }
+  }
+
+  // clear entire localStorage and reset form (no data)
+  function fullReset(clearStorage = true) {
+    if(clearStorage) {
+      localStorage.removeItem('patientMedicalHistory');
+    }
+    // reset form fields
+    form.reset();
+    // also manually reset checkboxes groups
+    conditionCheckboxes.forEach(cb => cb.checked = false);
+    allergyCheckList.forEach(cb => cb.checked = false);
+    familyCheckList.forEach(cb => cb.checked = false);
+    otherConditionInput.value = '';
+    otherAllergyInput.value = '';
+    familyHistoryExtra.value = '';
+    additionalNotes.value = '';
+    surgeriesInput.value = '';
+    medicationsInput.value = '';
+    summaryDiv.innerHTML = `<div class="empty-summary">📭 All data cleared. Add new medical history.</div>`;
+    showToast('🧹 Form and storage have been cleared', 1800);
+  }
+
+  // load example data (demo)
+  function loadExample() {
+    const exampleData = {
+      fullName: "Elena M. Vasquez",
+      dob: "1978-09-22",
+      gender: "Female",
+      conditions: ["Hypertension", "Diabetes (Type 2)", "Other: Hypothyroidism"],
+      surgeries: "Cholecystectomy (2015), Carpal tunnel release (2020)",
+      medications: "Lisinopril 10mg daily, Metformin 850mg BID, Levothyroxine 75mcg",
+      allergies: ["Penicillin", "Other: Codeine"],
+      familyHistory: "Mother: Hypertension, Diabetes; Father: Heart disease",
+      smoking: "Former smoker",
+      alcohol: "Moderate (1-2/week)",
+      exercise: "Moderate (3-4 days/week)",
+      additionalNotes: "Up-to-date with influenza vaccine, last hospitalization 2018 for pneumonia.",
+      lastUpdated: new Date().toLocaleString()
+    };
+    populateForm(exampleData);
+    // ensure allergies checkboxes: we already set, but need to map other allergy field
+    // already populateForm sets allergies, conditions with Other: fields
+    const dataForSummary = getFormDataObject();
+    updateSummary(dataForSummary);
+    showToast('📋 Example data loaded — you can edit and save', 2000);
+  }
+
+  // event listeners
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    saveToLocalStorageAndRender();
+  });
+
+  loadExampleBtn.addEventListener('click', () => {
+    loadExample();
+  });
+
+  clearFormBtn.addEventListener('click', () => {
+    fullReset(false);  // only clear form but keep storage? we'll also optionally reset storage but not remove stored? clear form but storage stays? We'll do only reset UI fields and keep storage? Better to keep storage intact but reset UI, then if saved overrides.
+    // we want to reset form without deleting saved data from localStorage, but then summary still shows old until save.
+    const storedExisting = localStorage.getItem('patientMedicalHistory');
+    if(storedExisting) {
+      const parsed = JSON.parse(storedExisting);
+      updateSummary(parsed);
+      showToast('Form cleared but saved record remains. Edit then save to update.', 2000);
+    } else {
+      summaryDiv.innerHTML = `<div class="empty-summary">Form cleared, no saved history.</div>`;
+    }
+  });
+
+  clearStorageBtn.addEventListener('click', () => {
+    fullReset(true);
+  });
+
+  // on page load: try to load existing data
+  window.addEventListener('DOMContentLoaded', () => {
+    const storedData = localStorage.getItem('patientMedicalHistory');
+    if(storedData) {
+      try {
+        const data = JSON.parse(storedData);
+        populateForm(data);
+        updateSummary(data);
+      } catch(e) { console.warn(e); }
+    } else {
+      // optional: show friendly empty
+      summaryDiv.innerHTML = `<div class="empty-summary">✏️ No saved history. Fill the form & save.</div>`;
+    }
+  });
+</script>
+</body>
+</html>
